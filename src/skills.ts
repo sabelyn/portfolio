@@ -223,6 +223,12 @@ export const skills: Skill[] = [
     aliases: ['MD'],
   },
   {
+    name: 'Zod',
+    level: SkillLevel.Strong,
+    categories: [SkillCategory.Backend, SkillCategory.Frontend],
+    aliases: ['schema validation'],
+  },
+  {
     name: 'SQL',
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Languages, SkillCategory.Databases],
@@ -574,5 +580,10 @@ export const skills: Skill[] = [
     level: SkillLevel.Learning,
     categories: [SkillCategory.Tooling, SkillCategory.Cloud],
     aliases: ['containers'],
+  },
+  {
+    name: 'Linux',
+    level: SkillLevel.Learning,
+    categories: [SkillCategory.Tooling],
   },
 ]

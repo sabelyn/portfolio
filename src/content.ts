@@ -30,8 +30,8 @@ export const projects: Project[] = [
   {
     name: 'Pokemon Daycare',
     summary:
-      'A REST API where trainers sign up, leave a Pokemon at the daycare, and log steps to help it level up. Leave two compatible Pokemon together and there might be an egg waiting at pickup. The API pulls species, move, and experience data from PokeAPI, caches it in memory, and turns away registrations the games would not allow, such as a move the species cannot learn.',
-    stack: ['TypeScript', 'Node.js', 'Express', 'SQLite', 'TypeORM', 'InversifyJS', 'Jest'],
+      'A REST API where trainers sign up, leave a Pokemon at the daycare, and log steps to help it level up. Leave two compatible Pokemon together and there might be an egg waiting at pickup. The API pulls species, move, and experience data from PokeAPI, caches it in memory, and turns away registrations the games would not allow, such as a move the species cannot learn. Its OpenAPI documentation is generated from the same schemas that validate requests, and the tests check API responses against it and race requests against each other to make sure nothing gets lost or duplicated.',
+    stack: ['TypeScript', 'Node.js', 'Express', 'SQLite', 'TypeORM', 'InversifyJS', 'Zod', 'OpenAPI', 'Vitest'],
     links: [{ label: 'Source code', href: 'https://github.com/sabelyn/poke-daycare-api' }],
   },
 ]
