@@ -80,7 +80,7 @@ export function Skills() {
 
       <div className={classes.results}>
         {groups.map((group) => (
-          <div key={group.category}>
+          <div key={group.category} className={classes.group}>
             <Title order={3} className={classes.category}>
               {group.category}
             </Title>
