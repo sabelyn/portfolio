@@ -12,6 +12,13 @@
   }
 }
 
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 2rem;
+}
+
 .body {
   max-width: 42rem;
 

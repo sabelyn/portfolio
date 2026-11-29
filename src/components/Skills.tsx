@@ -34,39 +34,41 @@ export function Skills() {
     searchRef.current?.focus()
   }
 
-  return (
-    <Section id="skills" title="Skills">
-      <form
-        role="search"
-        aria-label="Skills"
-        className={classes.filters}
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <TextInput
-          ref={searchRef}
-          type="search"
-          label="Search skills"
-          autoComplete="off"
-          value={search}
-          onChange={(event) => setFilters({ ...filters, search: event.currentTarget.value })}
-          classNames={{ label: classes.label, input: classes.input }}
-        />
-        <FilterGroup
-          legend="Category"
-          allLabel="All"
-          options={categories}
-          value={category}
-          onChange={(value) => setFilters({ ...filters, category: value })}
-        />
-        <FilterGroup
-          legend="Experience"
-          allLabel="Any"
-          options={levels}
-          value={level}
-          onChange={(value) => setFilters({ ...filters, level: value })}
-        />
-      </form>
+  const filterForm = (
+    <form
+      role="search"
+      aria-label="Skills"
+      className={classes.filters}
+      onSubmit={(event) => event.preventDefault()}
+    >
+      <TextInput
+        ref={searchRef}
+        type="search"
+        label="Search skills"
+        autoComplete="off"
+        value={search}
+        onChange={(event) => setFilters({ ...filters, search: event.currentTarget.value })}
+        classNames={{ label: classes.label, input: classes.input }}
+      />
+      <FilterGroup
+        legend="Category"
+        allLabel="All"
+        options={categories}
+        value={category}
+        onChange={(value) => setFilters({ ...filters, category: value })}
+      />
+      <FilterGroup
+        legend="Experience"
+        allLabel="Any"
+        options={levels}
+        value={level}
+        onChange={(value) => setFilters({ ...filters, level: value })}
+      />
+    </form>
+  )
 
+  return (
+    <Section id="skills" title="Skills" aside={filterForm}>
       <div className={classes.summary}>
         <Text role="status" c="dimmed">
           {status}
