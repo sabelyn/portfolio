@@ -1,0 +1,13 @@
+.name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}

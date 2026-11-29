@@ -1,0 +1,21 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  max-width: calc(var(--page-width) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--page-gutter);
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+.body {
+  max-width: 42rem;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    padding-top: 0.5rem;
+  }
+}

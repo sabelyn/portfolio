@@ -1,0 +1,28 @@
+html {
+  scroll-padding-top: 2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible,
+.focus-ring:focus-visible {
+  outline: 2px solid var(--mantine-color-text);
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
+}

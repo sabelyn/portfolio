@@ -1,0 +1,38 @@
+.header {
+  position: relative;
+  max-width: calc(var(--page-width) + var(--page-gutter) * 2);
+  margin-inline: auto;
+  padding: 1.75rem var(--page-gutter);
+}
+
+.skip {
+  position: absolute;
+  top: 1.5rem;
+  left: var(--page-gutter);
+  padding: 0.5rem 1rem;
+  background: var(--mantine-color-text);
+  color: #000;
+
+  &:not(:focus) {
+    clip-path: inset(50%);
+  }
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(1.25rem, 3vw, 2.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-block;
+  padding-block: 0.35rem;
+  color: var(--mantine-color-dimmed);
+
+  @mixin hover {
+    color: var(--mantine-color-white);
+  }
+}

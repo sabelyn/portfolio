@@ -1,0 +1,59 @@
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.choice {
+  position: relative;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--mantine-color-dark-3);
+  border-radius: 3px;
+  color: var(--mantine-color-dark-1);
+  cursor: pointer;
+
+  @mixin hover {
+    border-color: var(--mantine-color-text);
+    color: var(--mantine-color-white);
+  }
+
+  &:has(:checked) {
+    border-color: var(--mantine-color-text);
+    background: var(--mantine-color-text);
+    color: var(--mantine-color-body);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--mantine-color-text);
+    outline-offset: 3px;
+  }
+
+  @media (forced-colors: active) {
+    &:has(:checked) {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
