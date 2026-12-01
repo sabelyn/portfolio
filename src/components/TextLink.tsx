@@ -1,17 +1,20 @@
-import { Anchor } from '@mantine/core'
-import type { ReactNode } from 'react'
-import classes from './TextLink.module.css'
+import { Anchor } from "@mantine/core";
+import type { FC, ReactNode } from "react";
 
-interface TextLinkProps {
-  href: string
-  size?: 'md' | 'lg'
-  children: ReactNode
-}
+import classes from "./TextLink.module.css";
 
-export function TextLink({ href, size = 'md', children }: TextLinkProps) {
+type TextLinkProps = {
+  href: string;
+  size?: "md" | "lg";
+  children: ReactNode;
+};
+
+const TextLink: FC<TextLinkProps> = ({ href, size = "md", children }) => {
   return (
     <Anchor href={href} size={size} underline="never" className={classes.link}>
       {children}
     </Anchor>
-  )
-}
+  );
+};
+
+export default TextLink;

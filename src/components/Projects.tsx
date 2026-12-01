@@ -1,10 +1,11 @@
-import { Stack, Text, Title, VisuallyHidden } from '@mantine/core'
-import { projects } from '../content.ts'
-import classes from './Projects.module.css'
-import { Section } from './Section.tsx'
-import { TextLink } from './TextLink.tsx'
+import { Stack, Text, Title, VisuallyHidden } from "@mantine/core";
 
-export function Projects() {
+import { projects } from "../content.ts";
+import classes from "./Projects.module.css";
+import Section from "./Section.tsx";
+import TextLink from "./TextLink.tsx";
+
+const Projects = () => {
   return (
     <Section id="projects" title="Projects">
       <Stack gap="3.5rem">
@@ -15,7 +16,7 @@ export function Projects() {
             </Title>
             <Text mt="xs">{summary}</Text>
             <Text mt="sm" c="dimmed">
-              Built with {stack.join(', ')}
+              Built with {stack.join(", ")}
             </Text>
             <ul className={classes.links} role="list">
               {links.map(({ label, href }) => (
@@ -31,5 +32,7 @@ export function Projects() {
         ))}
       </Stack>
     </Section>
-  )
-}
+  );
+};
+
+export default Projects;

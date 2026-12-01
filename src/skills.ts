@@ -1,589 +1,589 @@
 export const SkillCategory = {
-  Languages: 'Languages',
-  Backend: 'Backend',
-  Frontend: 'Frontend',
-  Databases: 'Databases',
-  Formats: 'Formats',
-  Cloud: 'Cloud',
-  Security: 'Security',
-  Testing: 'Testing',
-  Tooling: 'Tooling',
-  Accessibility: 'Accessibility',
-  Concepts: 'Concepts',
-  Collaboration: 'Collaboration',
-  SoftSkills: 'Soft skills',
-} as const
+  Languages: "Languages",
+  Backend: "Backend",
+  Frontend: "Frontend",
+  Databases: "Databases",
+  Formats: "Formats",
+  Cloud: "Cloud",
+  Security: "Security",
+  Testing: "Testing",
+  Tooling: "Tooling",
+  Accessibility: "Accessibility",
+  Concepts: "Concepts",
+  Collaboration: "Collaboration",
+  SoftSkills: "Soft skills"
+} as const;
 
-export type SkillCategory = (typeof SkillCategory)[keyof typeof SkillCategory]
+export type SkillCategory = (typeof SkillCategory)[keyof typeof SkillCategory];
 
 export const SkillLevel = {
-  Strong: 'Strong',
-  Comfortable: 'Comfortable',
-  Learning: 'Learning',
-} as const
+  Strong: "Strong",
+  Comfortable: "Comfortable",
+  Learning: "Learning"
+} as const;
 
-export type SkillLevel = (typeof SkillLevel)[keyof typeof SkillLevel]
+export type SkillLevel = (typeof SkillLevel)[keyof typeof SkillLevel];
 
-export interface Skill {
-  name: string
-  level: SkillLevel
-  categories: readonly [SkillCategory, ...SkillCategory[]]
-  aliases?: readonly string[]
-}
+export type Skill = {
+  name: string;
+  level: SkillLevel;
+  categories: readonly [SkillCategory, ...SkillCategory[]];
+  aliases?: readonly string[];
+};
 
 export const skills: Skill[] = [
   {
-    name: 'TypeScript',
+    name: "TypeScript",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Languages, SkillCategory.Backend, SkillCategory.Frontend],
-    aliases: ['TS'],
+    aliases: ["TS"]
   },
   {
-    name: 'C#',
+    name: "C#",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Languages, SkillCategory.Backend],
-    aliases: ['C Sharp', 'CSharp'],
+    aliases: ["C Sharp", "CSharp"]
   },
   {
-    name: 'HTML',
+    name: "HTML",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Languages, SkillCategory.Frontend],
-    aliases: ['HTML5'],
+    aliases: ["HTML5"]
   },
   {
-    name: 'Node.js',
+    name: "Node.js",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Backend],
-    aliases: ['NodeJS'],
+    aliases: ["NodeJS"]
   },
   {
-    name: '.NET',
+    name: ".NET",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Backend],
-    aliases: ['dotnet'],
+    aliases: ["dotnet"]
   },
   {
-    name: 'Express.js',
+    name: "Express.js",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Backend],
-    aliases: ['ExpressJS'],
+    aliases: ["ExpressJS"]
   },
   {
-    name: 'REST APIs',
+    name: "REST APIs",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Backend],
-    aliases: ['RESTful'],
+    aliases: ["RESTful"]
   },
   {
-    name: 'JSON',
+    name: "JSON",
     level: SkillLevel.Strong,
-    categories: [SkillCategory.Formats, SkillCategory.Backend, SkillCategory.Frontend],
+    categories: [SkillCategory.Formats, SkillCategory.Backend, SkillCategory.Frontend]
   },
   {
-    name: 'React',
+    name: "React",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Frontend],
-    aliases: ['React.js', 'ReactJS'],
+    aliases: ["React.js", "ReactJS"]
   },
   {
-    name: 'ZenStack ORM',
+    name: "ZenStack ORM",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Databases, SkillCategory.Backend],
-    aliases: ['object-relational mapping'],
+    aliases: ["object-relational mapping"]
   },
   {
-    name: 'Unit testing',
+    name: "Unit testing",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Testing],
-    aliases: ['unit tests'],
+    aliases: ["unit tests"]
   },
   {
-    name: 'Integration testing',
+    name: "Integration testing",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Testing],
-    aliases: ['integration tests'],
+    aliases: ["integration tests"]
   },
   {
-    name: 'Git',
+    name: "Git",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Tooling],
-    aliases: ['version control', 'source control'],
+    aliases: ["version control", "source control"]
   },
   {
-    name: 'Claude Code',
+    name: "Claude Code",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Tooling],
-    aliases: ['AI'],
+    aliases: ["AI"]
   },
   {
-    name: 'WAI-ARIA',
+    name: "WAI-ARIA",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Accessibility, SkillCategory.Frontend],
-    aliases: ['Web Accessibility Initiative', 'a11y'],
+    aliases: ["Web Accessibility Initiative", "a11y"]
   },
   {
-    name: 'Object-oriented programming',
+    name: "Object-oriented programming",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Concepts],
-    aliases: ['OOP'],
+    aliases: ["OOP"]
   },
   {
-    name: 'Microservices',
+    name: "Microservices",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Concepts, SkillCategory.Backend],
-    aliases: ['micro-services'],
+    aliases: ["micro-services"]
   },
   {
-    name: 'Problem solving',
+    name: "Problem solving",
+    level: SkillLevel.Strong,
+    categories: [SkillCategory.SoftSkills]
+  },
+  {
+    name: "Written communication",
     level: SkillLevel.Strong,
     categories: [SkillCategory.SoftSkills],
+    aliases: ["writing"]
   },
   {
-    name: 'Written communication',
+    name: "Verbal communication",
     level: SkillLevel.Strong,
     categories: [SkillCategory.SoftSkills],
-    aliases: ['writing'],
+    aliases: ["speaking"]
   },
   {
-    name: 'Verbal communication',
-    level: SkillLevel.Strong,
-    categories: [SkillCategory.SoftSkills],
-    aliases: ['speaking'],
-  },
-  {
-    name: 'JavaScript',
+    name: "JavaScript",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Languages, SkillCategory.Backend, SkillCategory.Frontend],
-    aliases: ['JS', 'ECMAScript'],
+    aliases: ["JS", "ECMAScript"]
   },
   {
-    name: 'Relational databases',
+    name: "Relational databases",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Databases, SkillCategory.Backend],
-    aliases: ['RDBMS'],
+    aliases: ["RDBMS"]
   },
   {
-    name: 'NoSQL/non-relational databases',
+    name: "NoSQL/non-relational databases",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Databases, SkillCategory.Backend],
-    aliases: ['nonrelational'],
+    aliases: ["nonrelational"]
   },
   {
-    name: 'Data modeling',
+    name: "Data modeling",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Databases, SkillCategory.Backend],
-    aliases: ['data modelling'],
+    aliases: ["data modelling"]
   },
   {
-    name: '.NET MVC',
+    name: ".NET MVC",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Backend],
-    aliases: ['ASP.NET MVC', 'dotnet', 'Model-View-Controller'],
+    aliases: ["ASP.NET MVC", "dotnet", "Model-View-Controller"]
   },
   {
-    name: 'Inversion of control',
+    name: "Inversion of control",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Concepts, SkillCategory.Backend],
-    aliases: ['IoC'],
+    aliases: ["IoC"]
   },
   {
-    name: 'Dependency injection',
+    name: "Dependency injection",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Concepts, SkillCategory.Backend],
-    aliases: ['DI'],
+    aliases: ["DI"]
   },
   {
-    name: 'ASP.NET',
+    name: "ASP.NET",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Backend],
-    aliases: ['dotnet'],
+    aliases: ["dotnet"]
   },
   {
-    name: 'ASP.NET Core',
+    name: "ASP.NET Core",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Backend],
-    aliases: ['dotnet'],
+    aliases: ["dotnet"]
   },
   {
-    name: 'ASP.NET Core MVC',
+    name: "ASP.NET Core MVC",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Backend],
-    aliases: ['dotnet', 'Model-View-Controller'],
+    aliases: ["dotnet", "Model-View-Controller"]
   },
   {
-    name: 'WCAG',
+    name: "WCAG",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Accessibility, SkillCategory.Frontend],
-    aliases: ['Web Content Accessibility Guidelines', 'a11y'],
+    aliases: ["Web Content Accessibility Guidelines", "a11y"]
   },
   {
-    name: 'Markdown',
+    name: "Markdown",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Formats],
-    aliases: ['MD'],
+    aliases: ["MD"]
   },
   {
-    name: 'Zod',
+    name: "Zod",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Backend, SkillCategory.Frontend],
-    aliases: ['schema validation'],
+    aliases: ["schema validation"]
   },
   {
-    name: 'SQL',
+    name: "SQL",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Languages, SkillCategory.Databases],
-    aliases: ['Structured Query Language'],
+    aliases: ["Structured Query Language"]
   },
   {
-    name: 'CSS',
+    name: "CSS",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Languages, SkillCategory.Frontend],
-    aliases: ['CSS3'],
+    aliases: ["CSS3"]
   },
   {
-    name: 'Blazor',
+    name: "Blazor",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Frontend],
+    categories: [SkillCategory.Frontend]
   },
   {
-    name: 'PostgreSQL',
+    name: "PostgreSQL",
+    level: SkillLevel.Comfortable,
+    categories: [SkillCategory.Databases]
+  },
+  {
+    name: "Microsoft SQL Server",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Databases],
+    aliases: ["MSSQL"]
   },
   {
-    name: 'Microsoft SQL Server',
-    level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Databases],
-    aliases: ['MSSQL'],
-  },
-  {
-    name: 'TypeORM',
+    name: "TypeORM",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Databases, SkillCategory.Backend],
-    aliases: ['object-relational mapping'],
+    aliases: ["object-relational mapping"]
   },
   {
-    name: 'Prisma ORM',
+    name: "Prisma ORM",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Databases, SkillCategory.Backend],
-    aliases: ['object-relational mapping'],
+    aliases: ["object-relational mapping"]
   },
   {
-    name: 'Entity Framework (Core)',
+    name: "Entity Framework (Core)",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Databases, SkillCategory.Backend],
-    aliases: ['EF Core', 'ORM', 'object-relational mapping'],
+    aliases: ["EF Core", "ORM", "object-relational mapping"]
   },
   {
-    name: 'Amazon Web Services',
+    name: "Amazon Web Services",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud],
-    aliases: ['AWS'],
+    aliases: ["AWS"]
   },
   {
-    name: 'Google Cloud Platform',
+    name: "Google Cloud Platform",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud],
-    aliases: ['GCP'],
+    aliases: ["GCP"]
   },
   {
-    name: 'AWS DynamoDB',
+    name: "AWS DynamoDB",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud, SkillCategory.Databases],
-    aliases: ['NoSQL'],
+    aliases: ["NoSQL"]
   },
   {
-    name: 'AWS Lambda',
+    name: "AWS Lambda",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud, SkillCategory.Backend],
-    aliases: ['serverless'],
+    aliases: ["serverless"]
   },
   {
-    name: 'AWS S3',
+    name: "AWS S3",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud],
-    aliases: ['Simple Storage Service'],
+    aliases: ["Simple Storage Service"]
   },
   {
-    name: 'AWS SQS/SNS',
+    name: "AWS SQS/SNS",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud, SkillCategory.Backend],
-    aliases: ['Simple Queue Service', 'Simple Notification Service'],
+    aliases: ["Simple Queue Service", "Simple Notification Service"]
   },
   {
-    name: 'Vitest',
+    name: "Vitest",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Testing],
+    categories: [SkillCategory.Testing]
   },
   {
-    name: 'Jest',
+    name: "Jest",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Testing],
+    categories: [SkillCategory.Testing]
   },
   {
-    name: 'NUnit',
+    name: "NUnit",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Testing],
+    categories: [SkillCategory.Testing]
   },
   {
-    name: 'GitHub',
-    level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Tooling],
-    aliases: ['version control', 'source control'],
-  },
-  {
-    name: 'Azure Repos',
+    name: "GitHub",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Tooling],
-    aliases: ['version control', 'source control'],
+    aliases: ["version control", "source control"]
   },
   {
-    name: 'Vite',
+    name: "Azure Repos",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Tooling, SkillCategory.Frontend],
+    categories: [SkillCategory.Tooling],
+    aliases: ["version control", "source control"]
   },
   {
-    name: 'Webpack',
+    name: "Vite",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Tooling, SkillCategory.Frontend],
+    categories: [SkillCategory.Tooling, SkillCategory.Frontend]
   },
   {
-    name: 'Functional programming',
+    name: "Webpack",
+    level: SkillLevel.Comfortable,
+    categories: [SkillCategory.Tooling, SkillCategory.Frontend]
+  },
+  {
+    name: "Functional programming",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Concepts],
-    aliases: ['FP'],
+    aliases: ["FP"]
   },
   {
-    name: 'Distributed systems',
+    name: "Distributed systems",
+    level: SkillLevel.Comfortable,
+    categories: [SkillCategory.Concepts, SkillCategory.Backend]
+  },
+  {
+    name: "Event-driven architecture",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Concepts, SkillCategory.Backend],
+    aliases: ["EDA"]
   },
   {
-    name: 'Event-driven architecture',
+    name: "Agile methodology",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Concepts, SkillCategory.Backend],
-    aliases: ['EDA'],
+    categories: [SkillCategory.Collaboration]
   },
   {
-    name: 'Agile methodology',
+    name: "Scrum methodology",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Collaboration],
+    categories: [SkillCategory.Collaboration]
   },
   {
-    name: 'Scrum methodology',
+    name: "Jira",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Collaboration],
+    categories: [SkillCategory.Collaboration]
   },
   {
-    name: 'Jira',
+    name: "Slack",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Collaboration],
+    categories: [SkillCategory.Collaboration]
   },
   {
-    name: 'Slack',
+    name: "Microsoft Teams",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Collaboration],
+    categories: [SkillCategory.Collaboration]
   },
   {
-    name: 'Microsoft Teams',
+    name: "Zoom",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Collaboration],
+    categories: [SkillCategory.Collaboration]
   },
   {
-    name: 'Zoom',
-    level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Collaboration],
-  },
-  {
-    name: 'Microsoft Office',
+    name: "Microsoft Office",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Collaboration],
-    aliases: ['Microsoft 365'],
+    aliases: ["Microsoft 365"]
   },
   {
-    name: 'SQLite',
+    name: "SQLite",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Databases],
+    categories: [SkillCategory.Databases]
   },
   {
-    name: 'npm',
+    name: "npm",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Tooling],
-    aliases: ['package manager'],
+    aliases: ["package manager"]
   },
   {
-    name: 'pnpm',
+    name: "pnpm",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Tooling],
-    aliases: ['package manager'],
+    aliases: ["package manager"]
   },
   {
-    name: 'Yarn',
+    name: "Yarn",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Tooling],
-    aliases: ['package manager'],
+    aliases: ["package manager"]
   },
   {
-    name: 'Turborepo',
+    name: "Turborepo",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Tooling],
-    aliases: ['monorepo'],
+    aliases: ["monorepo"]
   },
   {
-    name: 'Firebase',
+    name: "Firebase",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud],
-    aliases: ['GCP'],
+    aliases: ["GCP"]
   },
   {
-    name: 'Firebase Realtime Database',
+    name: "Firebase Realtime Database",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud, SkillCategory.Databases],
-    aliases: ['GCP', 'NoSQL'],
+    aliases: ["GCP", "NoSQL"]
   },
   {
-    name: 'Google Cloud Firestore',
+    name: "Google Cloud Firestore",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud, SkillCategory.Databases],
-    aliases: ['GCP', 'NoSQL'],
+    aliases: ["GCP", "NoSQL"]
   },
   {
-    name: 'Google Cloud Functions',
+    name: "Google Cloud Functions",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud, SkillCategory.Backend],
-    aliases: ['GCP', 'serverless'],
+    aliases: ["GCP", "serverless"]
   },
   {
-    name: 'Google Cloud Run',
+    name: "Google Cloud Run",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud, SkillCategory.Backend],
-    aliases: ['GCP', 'serverless'],
+    aliases: ["GCP", "serverless"]
   },
   {
-    name: 'Authentication',
+    name: "Authentication",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Security, SkillCategory.Backend],
-    aliases: ['AuthN'],
+    aliases: ["AuthN"]
   },
   {
-    name: 'Authorization',
+    name: "Authorization",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Security, SkillCategory.Backend],
-    aliases: ['AuthZ'],
+    aliases: ["AuthZ"]
   },
   {
-    name: 'OAuth',
+    name: "OAuth",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Security, SkillCategory.Backend],
+    categories: [SkillCategory.Security, SkillCategory.Backend]
   },
   {
-    name: 'Microsoft Entra ID',
+    name: "Microsoft Entra ID",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Security, SkillCategory.Cloud],
-    aliases: ['EntraID', 'Azure Active Directory', 'Azure AD'],
+    aliases: ["EntraID", "Azure Active Directory", "Azure AD"]
   },
   {
-    name: 'Procedural generation',
+    name: "Procedural generation",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Concepts],
-    aliases: ['procgen'],
+    aliases: ["procgen"]
   },
   {
-    name: 'jQuery',
+    name: "jQuery",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Frontend],
+    categories: [SkillCategory.Frontend]
   },
   {
-    name: '.NET Web API',
+    name: ".NET Web API",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Backend],
-    aliases: ['ASP.NET', 'dotnet', 'WebAPI'],
+    aliases: ["ASP.NET", "dotnet", "WebAPI"]
   },
   {
-    name: 'Swagger',
+    name: "Swagger",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Backend, SkillCategory.Tooling],
+    categories: [SkillCategory.Backend, SkillCategory.Tooling]
   },
   {
-    name: 'OpenAPI',
+    name: "OpenAPI",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Backend, SkillCategory.Tooling],
+    categories: [SkillCategory.Backend, SkillCategory.Tooling]
   },
   {
-    name: 'YAML',
+    name: "YAML",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Formats, SkillCategory.Backend],
-    aliases: ['YML'],
+    aliases: ["YML"]
   },
   {
-    name: 'Onion architecture',
+    name: "Onion architecture",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Concepts, SkillCategory.Backend],
+    categories: [SkillCategory.Concepts, SkillCategory.Backend]
   },
   {
-    name: 'Prettier',
-    level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Tooling],
-    aliases: ['formatter'],
-  },
-  {
-    name: 'ESLint',
+    name: "Prettier",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Tooling],
-    aliases: ['linter'],
+    aliases: ["formatter"]
   },
   {
-    name: 'AWS ECS Fargate',
+    name: "ESLint",
+    level: SkillLevel.Comfortable,
+    categories: [SkillCategory.Tooling],
+    aliases: ["linter"]
+  },
+  {
+    name: "AWS ECS Fargate",
     level: SkillLevel.Learning,
     categories: [SkillCategory.Cloud],
-    aliases: ['Elastic Container Service', 'containers'],
+    aliases: ["Elastic Container Service", "containers"]
   },
   {
-    name: 'AWS Cognito',
+    name: "AWS Cognito",
     level: SkillLevel.Learning,
-    categories: [SkillCategory.Cloud, SkillCategory.Security],
+    categories: [SkillCategory.Cloud, SkillCategory.Security]
   },
   {
-    name: 'AWS CDK',
+    name: "AWS CDK",
     level: SkillLevel.Learning,
     categories: [SkillCategory.Cloud],
-    aliases: ['Cloud Development Kit', 'infrastructure as code', 'IaC'],
+    aliases: ["Cloud Development Kit", "infrastructure as code", "IaC"]
   },
   {
-    name: 'Java',
+    name: "Java",
     level: SkillLevel.Learning,
-    categories: [SkillCategory.Languages, SkillCategory.Backend],
+    categories: [SkillCategory.Languages, SkillCategory.Backend]
   },
   {
-    name: 'Python',
+    name: "Python",
     level: SkillLevel.Learning,
-    categories: [SkillCategory.Languages, SkillCategory.Backend],
+    categories: [SkillCategory.Languages, SkillCategory.Backend]
   },
   {
-    name: 'Kotlin',
+    name: "Kotlin",
     level: SkillLevel.Learning,
-    categories: [SkillCategory.Languages, SkillCategory.Backend],
+    categories: [SkillCategory.Languages, SkillCategory.Backend]
   },
   {
-    name: 'C++',
+    name: "C++",
     level: SkillLevel.Learning,
     categories: [SkillCategory.Languages],
-    aliases: ['CPP'],
+    aliases: ["CPP"]
   },
   {
-    name: 'XML',
+    name: "XML",
     level: SkillLevel.Learning,
-    categories: [SkillCategory.Formats, SkillCategory.Backend, SkillCategory.Frontend],
+    categories: [SkillCategory.Formats, SkillCategory.Backend, SkillCategory.Frontend]
   },
   {
-    name: 'Docker',
+    name: "Docker",
     level: SkillLevel.Learning,
     categories: [SkillCategory.Tooling, SkillCategory.Cloud],
-    aliases: ['containers'],
+    aliases: ["containers"]
   },
   {
-    name: 'Linux',
+    name: "Linux",
     level: SkillLevel.Learning,
-    categories: [SkillCategory.Tooling],
-  },
-]
+    categories: [SkillCategory.Tooling]
+  }
+];

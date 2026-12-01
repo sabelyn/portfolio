@@ -1,10 +1,10 @@
-import { Links } from './components/Links.tsx'
-import { Header } from './components/Header.tsx'
-import { Hero } from './components/Hero.tsx'
-import { Projects } from './components/Projects.tsx'
-import { Skills } from './components/Skills.tsx'
+import Header from "./components/Header.tsx";
+import Hero from "./components/Hero.tsx";
+import Links from "./components/Links.tsx";
+import Projects from "./components/Projects.tsx";
+import Skills from "./components/Skills.tsx";
 
-export default function App() {
+const App = () => {
   return (
     <>
       <Header />
@@ -15,5 +15,7 @@ export default function App() {
         <Links />
       </main>
     </>
-  )
-}
+  );
+};
+
+export default App;

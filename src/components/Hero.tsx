@@ -1,9 +1,10 @@
-import { Text, Title } from '@mantine/core'
-import { person } from '../content.ts'
-import classes from './Hero.module.css'
-import { Castle } from './Castle.tsx'
+import { Text, Title } from "@mantine/core";
 
-export function Hero() {
+import { person } from "../content.ts";
+import Castle from "./Castle.tsx";
+import classes from "./Hero.module.css";
+
+const Hero = () => {
   return (
     <div className={classes.hero}>
       <div>
@@ -15,5 +16,7 @@ export function Hero() {
       </div>
       <Castle className={classes.castle} />
     </div>
-  )
-}
+  );
+};
+
+export default Hero;

@@ -1,16 +1,17 @@
-import { Title } from '@mantine/core'
-import type { ReactNode } from 'react'
-import classes from './Section.module.css'
+import { Title } from "@mantine/core";
+import type { FC, ReactNode } from "react";
 
-interface SectionProps {
-  id: string
-  title: string
-  aside?: ReactNode
-  children: ReactNode
-}
+import classes from "./Section.module.css";
 
-export function Section({ id, title, aside, children }: SectionProps) {
-  const headingId = `${id}-heading`
+type SectionProps = {
+  id: string;
+  title: string;
+  aside?: ReactNode;
+  children: ReactNode;
+};
+
+const Section: FC<SectionProps> = ({ id, title, aside, children }) => {
+  const headingId = `${id}-heading`;
   return (
     <section id={id} aria-labelledby={headingId} className={classes.section}>
       <div className={classes.side}>
@@ -21,5 +22,7 @@ export function Section({ id, title, aside, children }: SectionProps) {
       </div>
       <div className={classes.body}>{children}</div>
     </section>
-  )
-}
+  );
+};
+
+export default Section;

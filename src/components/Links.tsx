@@ -1,9 +1,9 @@
-import { links } from '../content.ts'
-import classes from './Links.module.css'
-import { Section } from './Section.tsx'
-import { TextLink } from './TextLink.tsx'
+import { links } from "../content.ts";
+import classes from "./Links.module.css";
+import Section from "./Section.tsx";
+import TextLink from "./TextLink.tsx";
 
-export function Links() {
+const Links = () => {
   return (
     <Section id="links" title="Links">
       <ul className={classes.list} role="list">
@@ -16,5 +16,7 @@ export function Links() {
         ))}
       </ul>
     </Section>
-  )
-}
+  );
+};
+
+export default Links;

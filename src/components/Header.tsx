@@ -1,13 +1,14 @@
-import { Anchor } from '@mantine/core'
-import classes from './Header.module.css'
+import { Anchor } from "@mantine/core";
+
+import classes from "./Header.module.css";
 
 const sections = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Links', href: '#links' },
-]
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Links", href: "#links" }
+];
 
-export function Header() {
+const Header = () => {
   return (
     <header className={classes.header}>
       <a href="#main" className={classes.skip}>
@@ -25,5 +26,7 @@ export function Header() {
         </ul>
       </nav>
     </header>
-  )
-}
+  );
+};
+
+export default Header;
