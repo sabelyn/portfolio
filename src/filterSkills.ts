@@ -15,6 +15,7 @@ export type SkillGroup = {
 export const emptyFilters: SkillFilters = { search: "", category: null, level: null };
 
 const levelOrder = Object.values(SkillLevel);
+const wordSeparator = /[^\p{L}\p{N}#+]+/u;
 
 export const filterSkills = (skills: Skill[], { search, category, level }: SkillFilters) =>
   skills.filter(
@@ -43,7 +44,9 @@ export const usedCategories = (skills: Skill[]) =>
 export const usedLevels = (skills: Skill[]) => levelOrder.filter(level => skills.some(skill => skill.level === level));
 
 const matchesSearch = ({ name, aliases = [] }: Skill, search: string) => {
-  const terms = search.toLowerCase().split(/\s+/).filter(Boolean);
-  const text = [name, ...aliases].join(" ").toLowerCase();
-  return terms.every(term => text.includes(term));
+  const terms = toWords(search);
+  const words = toWords([name, ...aliases].join(" "));
+  return terms.every(term => words.some(word => word.startsWith(term)));
 };
+
+const toWords = (text: string) => text.toLowerCase().split(wordSeparator).filter(Boolean);
