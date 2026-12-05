@@ -19,7 +19,9 @@ export type SkillCategory = (typeof SkillCategory)[keyof typeof SkillCategory];
 export const SkillLevel = {
   Strong: "Strong",
   Comfortable: "Comfortable",
-  Learning: "Learning"
+  Learning: "Actively Learning",
+  Dabbled: "Dabbled",
+  PastEducation: "Past Education"
 } as const;
 
 export type SkillLevel = (typeof SkillLevel)[keyof typeof SkillLevel];
@@ -113,7 +115,7 @@ export const skills: Skill[] = [
     name: "Claude Code",
     level: SkillLevel.Strong,
     categories: [SkillCategory.Tooling],
-    aliases: ["AI"]
+    aliases: ["AI", "agentic", "artificial intelligence", "code generation"]
   },
   {
     name: "WAI-ARIA",
@@ -238,12 +240,18 @@ export const skills: Skill[] = [
     name: "CSS",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Languages, SkillCategory.Frontend],
-    aliases: ["CSS3"]
+    aliases: ["CSS3", "cascading style sheets", "styling"]
   },
   {
     name: "Blazor",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Frontend]
+  },
+  {
+    name: ".NET Razor",
+    level: SkillLevel.Comfortable,
+    categories: [SkillCategory.Frontend],
+    aliases: ["cshtml"]
   },
   {
     name: "PostgreSQL",
@@ -254,7 +262,7 @@ export const skills: Skill[] = [
     name: "Microsoft SQL Server",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Databases],
-    aliases: ["MSSQL"]
+    aliases: ["MSSQL", "MS SQL Server"]
   },
   {
     name: "TypeORM",
@@ -306,9 +314,9 @@ export const skills: Skill[] = [
   },
   {
     name: "AWS SQS/SNS",
-    level: SkillLevel.Comfortable,
+    level: SkillLevel.Learning,
     categories: [SkillCategory.Cloud, SkillCategory.Backend],
-    aliases: ["Simple Queue Service", "Simple Notification Service"]
+    aliases: ["Simple Queue Service", "Simple Notification Service", "messaging"]
   },
   {
     name: "Vitest",
@@ -328,13 +336,13 @@ export const skills: Skill[] = [
   {
     name: "GitHub",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Tooling],
+    categories: [SkillCategory.Tooling, SkillCategory.Collaboration],
     aliases: ["version control", "source control"]
   },
   {
     name: "Azure Repos",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Tooling],
+    categories: [SkillCategory.Tooling, SkillCategory.Collaboration],
     aliases: ["version control", "source control"]
   },
   {
@@ -362,7 +370,7 @@ export const skills: Skill[] = [
     name: "Event-driven architecture",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Concepts, SkillCategory.Backend],
-    aliases: ["EDA"]
+    aliases: ["EDA", "event driven"]
   },
   {
     name: "Agile methodology",
@@ -433,13 +441,13 @@ export const skills: Skill[] = [
     name: "Firebase",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud],
-    aliases: ["GCP"]
+    aliases: ["GCP", "google"]
   },
   {
     name: "Firebase Realtime Database",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Cloud, SkillCategory.Databases],
-    aliases: ["GCP", "NoSQL"]
+    aliases: ["GCP", "NoSQL", "google"]
   },
   {
     name: "Google Cloud Firestore",
@@ -474,13 +482,14 @@ export const skills: Skill[] = [
   {
     name: "OAuth",
     level: SkillLevel.Comfortable,
-    categories: [SkillCategory.Security, SkillCategory.Backend]
+    categories: [SkillCategory.Security, SkillCategory.Backend],
+    aliases: ["auth"]
   },
   {
     name: "Microsoft Entra ID",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Security, SkillCategory.Cloud],
-    aliases: ["EntraID", "Azure Active Directory", "Azure AD"]
+    aliases: ["EntraID", "Azure Active Directory", "Azure AD", "auth"]
   },
   {
     name: "Procedural generation",
@@ -495,7 +504,7 @@ export const skills: Skill[] = [
   },
   {
     name: ".NET Web API",
-    level: SkillLevel.Comfortable,
+    level: SkillLevel.Strong,
     categories: [SkillCategory.Backend],
     aliases: ["ASP.NET", "dotnet", "WebAPI"]
   },
@@ -530,18 +539,19 @@ export const skills: Skill[] = [
     name: "ESLint",
     level: SkillLevel.Comfortable,
     categories: [SkillCategory.Tooling],
-    aliases: ["linter"]
+    aliases: ["linter", "linting"]
   },
   {
     name: "AWS ECS Fargate",
     level: SkillLevel.Learning,
-    categories: [SkillCategory.Cloud],
+    categories: [SkillCategory.Cloud, SkillCategory.Backend],
     aliases: ["Elastic Container Service", "containers"]
   },
   {
     name: "AWS Cognito",
     level: SkillLevel.Learning,
-    categories: [SkillCategory.Cloud, SkillCategory.Security]
+    categories: [SkillCategory.Cloud, SkillCategory.Security],
+    aliases: ["auth"]
   },
   {
     name: "AWS CDK",
@@ -551,8 +561,9 @@ export const skills: Skill[] = [
   },
   {
     name: "Java",
-    level: SkillLevel.Learning,
-    categories: [SkillCategory.Languages, SkillCategory.Backend]
+    level: SkillLevel.PastEducation,
+    categories: [SkillCategory.Languages, SkillCategory.Backend],
+    aliases: ["JDK", "JRE"]
   },
   {
     name: "Python",
@@ -561,18 +572,18 @@ export const skills: Skill[] = [
   },
   {
     name: "Kotlin",
-    level: SkillLevel.Learning,
+    level: SkillLevel.Dabbled,
     categories: [SkillCategory.Languages, SkillCategory.Backend]
   },
   {
     name: "C++",
-    level: SkillLevel.Learning,
+    level: SkillLevel.PastEducation,
     categories: [SkillCategory.Languages],
     aliases: ["CPP"]
   },
   {
     name: "XML",
-    level: SkillLevel.Learning,
+    level: SkillLevel.Comfortable,
     categories: [SkillCategory.Formats, SkillCategory.Backend, SkillCategory.Frontend]
   },
   {
@@ -585,5 +596,107 @@ export const skills: Skill[] = [
     name: "Linux",
     level: SkillLevel.Learning,
     categories: [SkillCategory.Tooling]
+  },
+  {
+    name: "MongoDB",
+    level: SkillLevel.PastEducation,
+    categories: [SkillCategory.Databases, SkillCategory.Backend],
+    aliases: ["mongo db", "NoSQL", "document"]
+  },
+  {
+    name: "Next.js",
+    level: SkillLevel.Dabbled,
+    categories: [SkillCategory.Frontend],
+    aliases: ["NextJS"]
+  },
+  {
+    name: "Nest.js",
+    level: SkillLevel.Dabbled,
+    categories: [SkillCategory.Backend],
+    aliases: ["NestJs"]
+  },
+  {
+    name: "Vercel",
+    level: SkillLevel.Dabbled,
+    categories: [SkillCategory.Cloud]
+  },
+  {
+    name: "PHP",
+    level: SkillLevel.PastEducation,
+    categories: [SkillCategory.Languages, SkillCategory.Backend, SkillCategory.Frontend]
+  },
+  {
+    name: "VSCode",
+    level: SkillLevel.Comfortable,
+    categories: [SkillCategory.Tooling],
+    aliases: ["Visual Studio Code", "IDE", "integrated development environment"]
+  },
+  {
+    name: "Command Line",
+    level: SkillLevel.Comfortable,
+    categories: [SkillCategory.Tooling],
+    aliases: ["CLI", "command prompt", "terminal", "shell"]
+  },
+  {
+    name: "Svelte",
+    level: SkillLevel.Dabbled,
+    categories: [SkillCategory.Frontend],
+    aliases: ["SvelteKit"]
+  },
+  {
+    name: "Vue.js",
+    level: SkillLevel.Dabbled,
+    categories: [SkillCategory.Frontend],
+    aliases: ["VueJs"]
+  },
+  {
+    name: "Drizzle ORM",
+    level: SkillLevel.Dabbled,
+    categories: [SkillCategory.Databases, SkillCategory.Frontend, SkillCategory.Backend],
+    aliases: ["object-relational mapping"]
+  },
+  {
+    name: "Electron",
+    level: SkillLevel.Dabbled,
+    categories: [SkillCategory.Tooling],
+    aliases: ["electronjs"]
+  },
+  {
+    name: "Redux Toolkit",
+    level: SkillLevel.Comfortable,
+    categories: [SkillCategory.Frontend],
+    aliases: ["rtk", "RTKQuery", "state management"]
+  },
+  {
+    name: "MobX",
+    level: SkillLevel.Comfortable,
+    categories: [SkillCategory.Frontend],
+    aliases: ["state management"]
+  },
+  {
+    name: "NVDA",
+    level: SkillLevel.Strong,
+    categories: [SkillCategory.Accessibility, SkillCategory.Testing, SkillCategory.Tooling],
+    aliases: ["Nonvisual desktop access", "non-visual desktop access", "screen reader"]
+  },
+  {
+    name: "Microsoft Azure Cloud",
+    level: SkillLevel.Dabbled,
+    categories: [SkillCategory.Cloud]
+  },
+  {
+    name: "Azure Storage Bucket",
+    level: SkillLevel.Dabbled,
+    categories: [SkillCategory.Cloud]
+  },
+  {
+    name: "Ownership",
+    level: SkillLevel.Strong,
+    categories: [SkillCategory.SoftSkills]
+  },
+  {
+    name: "Leadership",
+    level: SkillLevel.Comfortable,
+    categories: [SkillCategory.SoftSkills]
   }
 ];
